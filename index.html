@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FrozenSMP | האתר הרשמי</title>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <title>timeisBlissSMP | האתר הרשמי</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #07050f;
-      --bg-card: rgba(18, 13, 35, 0.72);
+      --bg-dark: #06040d;
+      --bg-card: rgba(18, 13, 35, 0.78);
       --accent-purple: #8b5cf6;
       --accent-cyan: #22d3ee;
       --accent-pink: #ec4899;
+      --accent-danger: #ef4444;
       --text-main: #f3f0ff;
       --text-muted: #a5a1c2;
       --border-glow: rgba(139, 92, 246, 0.35);
@@ -40,7 +41,7 @@
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: radial-gradient(circle at 20% 20%, #1e1145 0%, transparent 40%),
+      background: radial-gradient(circle at 20% 20%, #1e1145 0%, transparent 42%),
                   radial-gradient(circle at 80% 70%, #0e243d 0%, transparent 45%),
                   var(--bg-dark);
     }
@@ -52,7 +53,7 @@
       width: 100%;
       z-index: 100;
       backdrop-filter: blur(14px);
-      background: rgba(7, 5, 15, 0.75);
+      background: rgba(6, 4, 13, 0.78);
       border-bottom: 1px solid rgba(139, 92, 246, 0.2);
       padding: 15px 6%;
       display: flex;
@@ -61,12 +62,12 @@
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
 
     .nav-links {
@@ -129,7 +130,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
       font-weight: 900;
       line-height: 1.05;
       margin-bottom: 16px;
@@ -140,7 +141,7 @@
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 650px;
       font-size: 1.15rem;
       color: var(--text-muted);
       margin-bottom: 34px;
@@ -155,9 +156,9 @@
     }
 
     .btn {
-      padding: 14px 30px;
+      padding: 14px 28px;
       border-radius: 14px;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
       border: none;
@@ -180,7 +181,7 @@
     }
 
     .btn-discord {
-      background: rgba(88, 101, 242, 0.18);
+      background: rgba(88, 101, 242, 0.2);
       border: 1px solid #5865f2;
       color: #fff;
     }
@@ -214,7 +215,7 @@
       font-size: 1.05rem;
     }
 
-    /* כרטיסי מצבי משחק / פיצ'רים */
+    /* כרטיסי מצבי משחק */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -254,31 +255,87 @@
       font-size: 0.96rem;
     }
 
-    /* חוקים */
-    .rules-list {
+    /* חוקי השרת */
+    .rules-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 22px;
     }
 
-    .rule-item {
+    .rule-card {
       background: var(--bg-card);
-      border-right: 4px solid var(--accent-purple);
-      border-radius: 14px;
-      padding: 18px 22px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      border-left: 1px solid rgba(255,255,255,0.06);
+      border: 1px solid var(--border-glow);
+      border-top: 3px solid var(--accent-purple);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: 0.25s ease;
     }
 
-    .rule-num {
+    .rule-card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-4px);
+    }
+
+    .rule-card h3 {
+      font-size: 1.25rem;
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rule-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rule-card li {
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 0.96rem;
+      padding-right: 16px;
+      position: relative;
+    }
+
+    .rule-card li::before {
+      content: "•";
+      color: var(--accent-pink);
       font-weight: 900;
       font-size: 1.2rem;
-      color: var(--accent-cyan);
-      min-width: 28px;
+      position: absolute;
+      right: 0;
+      top: -2px;
+    }
+
+    /* כרטיס עונשים */
+    .punishment-card {
+      margin-top: 26px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), var(--bg-card));
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 18px;
+      padding: 24px 28px;
+    }
+
+    .punishment-card h3 {
+      color: #fca5a5;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .punishment-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .punishment-card li {
+      line-height: 1.6;
+      font-size: 0.98rem;
     }
 
     /* סרטוני יוטיוב */
@@ -345,12 +402,12 @@
   <canvas id="particles"></canvas>
 
   <nav>
-    <div class="logo">❄️ FrozenSMP</div>
+    <div class="logo">💎 timeisBlissSMP</div>
     <ul class="nav-links">
-      <li><a href="#features">מצבי משחק</a></li>
-      <li><a href="#rules">חוקים</a></li>
+      <li><a href="#features">מה בשרת</a></li>
+      <li><a href="#rules">חוקי השרת</a></li>
       <li><a href="#youtube">סרטונים</a></li>
-      <li><a href="https://discord.com" target="_blank">דיסקורד</a></li>
+      <li><a href="https://discord.gg/m9U2CNsEs" target="_blank">דיסקורד</a></li>
     </ul>
   </nav>
 
@@ -358,79 +415,111 @@
   <header class="hero">
     <div class="status-badge">
       <span class="status-dot"></span>
-      <span>השרת פעיל • גרסה 1.21+</span>
+      <span>השרת פעיל • Bliss Gems SMP</span>
     </div>
-    <h1>FrozenSMP</h1>
+    <h1>timeisBlissSMP</h1>
     <p>
-      ברוכים הבאים לשרת ה-SMP הכי מטורף! קרבות PvP, עולמות מותאמים אישית, כלכלה חיה, אירועים שבועיים וקהילה שלא ישנה אף פעם.
+      ברוכים הבאים לשרת ה-SMP הכי מטורף! אבני כוח (Bliss Gems), קרבות PvP, קבוצות, פשיטות על בסיסים וקהילה שלא מפסיקה לשחק.
     </p>
     <div class="hero-buttons">
       <button class="btn btn-primary" onclick="copyIP()">
-        📋 העתק כתובת: <span id="server-ip">frozensmp.aternos.me</span>
+        📋 העתק כתובת: <span id="server-ip">timeisblisssmp.aternos.me</span>
       </button>
-      <a class="btn btn-discord" href="https://discord.com" target="_blank">
+      <a class="btn btn-discord" href="https://discord.gg/m9U2CNsEs" target="_blank">
         💬 הצטרף לדיסקורד
       </a>
     </div>
   </header>
 
-  <!-- מצבי משחק ופיצ'רים -->
+  <!-- פיצ'רים -->
   <section id="features">
-    <h2 class="section-title">למה לשחק אצלנו?</h2>
-    <p class="section-sub">כל מה שמחכה לך ברגע שתיכנס לשרת</p>
+    <h2 class="section-title">מה מחכה לכם בשרת?</h2>
+    <p class="section-sub">הכל במקום אחד — תיכנסו ותתחילו לשחק</p>
     <div class="grid">
       <div class="card">
-        <span class="icon">⚔️</span>
-        <h3>Survival & PvP</h3>
-        <p>עולם הישרדות מאתגר עם קרבות הוגנים, בוסים מיוחדים ושלל נדיר שאין בשום שרת אחר.</p>
-      </div>
-      <div class="card">
-        <span class="icon">🛏️</span>
-        <h3>BedWars & זירות</h3>
-        <p>השתגרות מהירה ישירות מהלובי לעולמות משחק, קרבות מהירים ואתגרי מהירות.</p>
-      </div>
-      <div class="card">
         <span class="icon">💎</span>
-        <h3>ראנקים ופרסים</h3>
-        <p>דרגות מיוחדות עם הטבות קוסמטיות, תגים בצ'אט, ואפשרות לתמוך בשרת ולפתח אותו.</p>
+        <h3>Bliss Gems</h3>
+        <p>אספו אבני כוח מיוחדות, שדרגו את הכוחות שלכם ושלטו בקרבות PvP מאוזנים והוגנים.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🛡️</span>
+        <h3>קבוצות ובסיסים</h3>
+        <p>שתפו פעולה עם חברים (Trusted Players), בנו בסיסים חזקים והתגוננו מפני פשיטות.</p>
+      </div>
+      <div class="card">
+        <span class="icon">⚔️</span>
+        <h3>אקשן בלי הפסקה</h3>
+        <p>משחק נקי בלי האקים, צוות זמין בדיסקורד, וחוקים ברורים כדי שלכולם יהיה כיף.</p>
       </div>
     </div>
   </section>
 
   <!-- חוקי השרת -->
   <section id="rules">
-    <h2 class="section-title">חוקי השרת</h2>
-    <p class="section-sub">כדי שלכולם יהיה כיף — שומרים על המשחק נקי והוגן</p>
-    <div class="rules-list">
-      <div class="rule-item">
-        <div class="rule-num">01</div>
-        <div><strong>בלי צ'יטים והאקים:</strong> שימוש בקליינטים אסורים, X-Ray או קליקר יוביל לבאן מיידי.</div>
+    <h2 class="section-title">חוקי השרת — timeisBlissSMP</h2>
+    <p class="section-sub">חובה לקרוא ולכבד את כל החוקים לפני שמתחילים לשחק</p>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h3><span>1️⃣</span> כבוד הדדי וצ'אט נקי</h3>
+        <ul>
+          <li>אין לקלל, להעליב, להספים או להטריד שחקנים אחרים.</li>
+          <li>בלי גזענות, תוכן לא הולם או פרסום של שרתים אחרים בצ'אט.</li>
+        </ul>
       </div>
-      <div class="rule-item">
-        <div class="rule-num">02</div>
-        <div><strong>כבוד הדדי בצ'אט:</strong> בלי קללות, השפלות, ספאם או פרסום שרתים אחרים.</div>
+
+      <div class="rule-card">
+        <h3><span>2️⃣</span> בלי רמאויות ופריצות</h3>
+        <ul>
+          <li>אסור להשתמש בצ'יטים, האקים, מודים לא חוקיים (כמו X-Ray, KillAura, Fly) או קליקים אוטומטיים (Auto-Clicker).</li>
+          <li>אסור לנצל באגים או שכפול פריטים (Dupes) — מצאתם באג? דווחו לצוות.</li>
+        </ul>
       </div>
-      <div class="rule-item">
-        <div class="rule-num">03</div>
-        <div><strong>בלי גניבת ציוד והריסה סתם:</strong> אסור לגרייף בניות של שחקנים אחרים באזורים מוגנים.</div>
+
+      <div class="rule-card">
+        <h3><span>3️⃣</span> חוקי PvP וקרבות (Bliss Gems)</h3>
+        <ul>
+          <li>מותר להילחם ולהשיג אבני כוח, אבל אסור לעשות Spawn-Kill (להרוג שחקן מיד כשהוא נכנס או מופיע ב-Spawn).</li>
+          <li>אסור לחקור הריגות (Kill Farming): לא הורגים חבר שוב ושוב רק כדי לאסוף אנרגיה או שדרוגים.</li>
+          <li>Combat Logging: אסור לצאת מהשרת באמצע קרב כדי לברוח ממוות.</li>
+        </ul>
       </div>
-      <div class="rule-item">
-        <div class="rule-num">04</div>
-        <div><strong>להישמע לצוות השרת:</strong> במקרה של באג או בעיה, פונים לצוות בדיסקורד ולא מנצלים את הבאג.</div>
+
+      <div class="rule-card">
+        <h3><span>4️⃣</span> בסיסים, שודים וקבוצות</h3>
+        <ul>
+          <li>מותר לשתף פעולה בקבוצות (Trusted Players), אבל אסור לבגוד בחברי קבוצה בצורה שנועדה להרוס להם את המשחק בכוונה.</li>
+          <li>מותר לגנוב ולפשוט (Raid) על בסיסים רק אם הם לא מוגנים, אבל בלי להרוס את כל המפה סתם (Griefing מיותר כמו הצפת לבה ב-Spawn).</li>
+        </ul>
       </div>
+
+      <div class="rule-card">
+        <h3><span>5️⃣</span> צוות והקשבה לחוקים</h3>
+        <ul>
+          <li>יש להקשיב להוראות של מנהלי השרת והצוות.</li>
+          <li>אין להתחזות לאנשי צוות או לנסות לעקוף עונש/באן עם משתמש אחר.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="punishment-card">
+      <h3>⚠️ עונשים:</h3>
+      <ul>
+        <li>• <strong>עבירה ראשונה קלה:</strong> אזהרה / השתקה (Mute).</li>
+        <li>• <strong>עבירה חוזרת או חמורה (כמו האקים/שכפול):</strong> באן זמני או קבוע לפי שיקול הצוות.</li>
+      </ul>
     </div>
   </section>
 
   <!-- יוטיוב -->
   <section id="youtube">
     <h2 class="section-title">הסרטונים שלי ביוטיוב</h2>
-    <p class="section-sub">סרטוני BedWars, אתגרים וקטעים מטורפים מהשרת</p>
+    <p class="section-sub">קטעים מטורפים מהשרת, BedWars ו-Shorts</p>
     <div class="yt-card">
       <h3>🎬 זמן זה זול - TimeIsCheap</h3>
       <p style="color: var(--text-muted); max-width: 550px; margin: 0 auto;">
-        מוזמנים להיכנס לערוץ, לצפות ב-Shorts ובסרטונים החדשים, להירשם ולהפעיל פעמון!
+        מוזמנים להיכנס לערוץ, לצפות בסרטונים החדשים, להירשם ולהפעיל פעמון!
       </p>
-      <!-- כאן שמים את הקישור המדויק לערוץ שלך -->
       <a class="btn btn-yt" href="https://www.youtube.com" target="_blank">
         ▶ צפה בערוץ היוטיוב
       </a>
@@ -438,10 +527,10 @@
   </section>
 
   <footer>
-    © 2026 FrozenSMP • נבנה על ידי זמן זה זול (TimeIsCheap)
+    © 2026 timeisBlissSMP • נבנה על ידי זמן זה זול (TimeIsCheap)
   </footer>
 
-  <div id="toast">✅ כתובת השרת הועתקה! ניפגש בפנים</div>
+  <div id="toast">✅ כתובת השרת הועתקה! ניפגש ב-timeisblisssmp.aternos.me</div>
 
   <script>
     // העתקת IP
