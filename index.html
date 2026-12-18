@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrozenSMP | האתר הרשמי</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07050f;
+      --bg-card: rgba(18, 13, 35, 0.72);
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #22d3ee;
+      --accent-pink: #ec4899;
+      --text-main: #f3f0ff;
+      --text-muted: #a5a1c2;
+      --border-glow: rgba(139, 92, 246, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Heebo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* רקע כוכבים וחלקיקים זזים בסגנון נייטפול */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at 20% 20%, #1e1145 0%, transparent 40%),
+                  radial-gradient(circle at 80% 70%, #0e243d 0%, transparent 45%),
+                  var(--bg-dark);
+    }
+
+    /* סרגל ניווט */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 5, 15, 0.75);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+      padding: 15px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    /* אזור פתיחה - Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 110px 20px 60px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.4);
+      color: var(--accent-cyan);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.2rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 25px rgba(139, 92, 246, 0.45));
+    }
+
+    .hero p {
+      max-width: 620px;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 30px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      color: #fff;
+      box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 35px rgba(34, 211, 238, 0.6);
+    }
+
+    .btn-discord {
+      background: rgba(88, 101, 242, 0.18);
+      border: 1px solid #5865f2;
+      color: #fff;
+    }
+
+    .btn-discord:hover {
+      background: #5865f2;
+      transform: translateY(-3px);
+    }
+
+    /* סקשנים כלליים */
+    section {
+      padding: 90px 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      background: linear-gradient(90deg, #fff, var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 50px;
+      font-size: 1.05rem;
+    }
+
+    /* כרטיסי מצבי משחק / פיצ'רים */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15);
+    }
+
+    .card .icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    /* חוקים */
+    .rules-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .rule-item {
+      background: var(--bg-card);
+      border-right: 4px solid var(--accent-purple);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-left: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .rule-num {
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+      min-width: 28px;
+    }
+
+    /* סרטוני יוטיוב */
+    .yt-card {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(255, 0, 0, 0.12), var(--bg-card));
+      border: 1px solid rgba(255, 50, 50, 0.35);
+      border-radius: 24px;
+      padding: 40px 25px;
+    }
+
+    .yt-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .btn-yt {
+      background: #ff0000;
+      color: #fff;
+      margin-top: 20px;
+      box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
+    }
+
+    .btn-yt:hover {
+      background: #dc2626;
+      transform: translateY(-3px);
+    }
+
+    /* טוסט העתקת IP */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-cyan));
+      color: #fff;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 800;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      transition: 0.35s ease;
+      z-index: 200;
+    }
+
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <nav>
+    <div class="logo">❄️ FrozenSMP</div>
+    <ul class="nav-links">
+      <li><a href="#features">מצבי משחק</a></li>
+      <li><a href="#rules">חוקים</a></li>
+      <li><a href="#youtube">סרטונים</a></li>
+      <li><a href="https://discord.com" target="_blank">דיסקורד</a></li>
+    </ul>
+  </nav>
+
+  <!-- פתיחה -->
+  <header class="hero">
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      <span>השרת פעיל • גרסה 1.21+</span>
+    </div>
+    <h1>FrozenSMP</h1>
+    <p>
+      ברוכים הבאים לשרת ה-SMP הכי מטורף! קרבות PvP, עולמות מותאמים אישית, כלכלה חיה, אירועים שבועיים וקהילה שלא ישנה אף פעם.
+    </p>
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="copyIP()">
+        📋 העתק כתובת: <span id="server-ip">frozensmp.aternos.me</span>
+      </button>
+      <a class="btn btn-discord" href="https://discord.com" target="_blank">
+        💬 הצטרף לדיסקורד
+      </a>
+    </div>
+  </header>
+
+  <!-- מצבי משחק ופיצ'רים -->
+  <section id="features">
+    <h2 class="section-title">למה לשחק אצלנו?</h2>
+    <p class="section-sub">כל מה שמחכה לך ברגע שתיכנס לשרת</p>
+    <div class="grid">
+      <div class="card">
+        <span class="icon">⚔️</span>
+        <h3>Survival & PvP</h3>
+        <p>עולם הישרדות מאתגר עם קרבות הוגנים, בוסים מיוחדים ושלל נדיר שאין בשום שרת אחר.</p>
+      </div>
+      <div class="card">
+        <span class="icon">🛏️</span>
+        <h3>BedWars & זירות</h3>
+        <p>השתגרות מהירה ישירות מהלובי לעולמות משחק, קרבות מהירים ואתגרי מהירות.</p>
+      </div>
+      <div class="card">
+        <span class="icon">💎</span>
+        <h3>ראנקים ופרסים</h3>
+        <p>דרגות מיוחדות עם הטבות קוסמטיות, תגים בצ'אט, ואפשרות לתמוך בשרת ולפתח אותו.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- חוקי השרת -->
+  <section id="rules">
+    <h2 class="section-title">חוקי השרת</h2>
+    <p class="section-sub">כדי שלכולם יהיה כיף — שומרים על המשחק נקי והוגן</p>
+    <div class="rules-list">
+      <div class="rule-item">
+        <div class="rule-num">01</div>
+        <div><strong>בלי צ'יטים והאקים:</strong> שימוש בקליינטים אסורים, X-Ray או קליקר יוביל לבאן מיידי.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">02</div>
+        <div><strong>כבוד הדדי בצ'אט:</strong> בלי קללות, השפלות, ספאם או פרסום שרתים אחרים.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">03</div>
+        <div><strong>בלי גניבת ציוד והריסה סתם:</strong> אסור לגרייף בניות של שחקנים אחרים באזורים מוגנים.</div>
+      </div>
+      <div class="rule-item">
+        <div class="rule-num">04</div>
+        <div><strong>להישמע לצוות השרת:</strong> במקרה של באג או בעיה, פונים לצוות בדיסקורד ולא מנצלים את הבאג.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- יוטיוב -->
+  <section id="youtube">
+    <h2 class="section-title">הסרטונים שלי ביוטיוב</h2>
+    <p class="section-sub">סרטוני BedWars, אתגרים וקטעים מטורפים מהשרת</p>
+    <div class="yt-card">
+      <h3>🎬 זמן זה זול - TimeIsCheap</h3>
+      <p style="color: var(--text-muted); max-width: 550px; margin: 0 auto;">
+        מוזמנים להיכנס לערוץ, לצפות ב-Shorts ובסרטונים החדשים, להירשם ולהפעיל פעמון!
+      </p>
+      <!-- כאן שמים את הקישור המדויק לערוץ שלך -->
+      <a class="btn btn-yt" href="https://www.youtube.com" target="_blank">
+        ▶ צפה בערוץ היוטיוב
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 FrozenSMP • נבנה על ידי זמן זה זול (TimeIsCheap)
+  </footer>
+
+  <div id="toast">✅ כתובת השרת הועתקה! ניפגש בפנים</div>
+
+  <script>
+    // העתקת IP
+    function copyIP() {
+      const ip = document.getElementById('server-ip').innerText;
+      navigator.clipboard.writeText(ip).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2600);
+      });
+    }
+
+    // אפקט כוכבים נוצצים ברקע
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let width, height, stars = [];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 85; i++) {
+      stars.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.8 + 0.4,
+        speed: Math.random() * 0.35 + 0.08,
+        alpha: Math.random() * 0.8 + 0.2
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const s of stars) {
+        s.y -= s.speed;
+        if (s.y < 0) {
+          s.y = height;
+          s.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(196, 181, 253, ${s.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
